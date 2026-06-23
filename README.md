@@ -11,6 +11,7 @@ No more manual tagging, no more confirming for weighted algorithm. Just scan and
 - [Features](#Features)
 - [Screenshots](#Screenshots)
 - [Known bugs](#Known-Bugs)
+- [Technical Stack & Developer Guide](#Technical-Stack--Developer-Guide)
 - [User Guide](#User-Guide)
 - [License and Usage](#License-and-Usage)
 - [Version Info](#Version-Information)
@@ -60,6 +61,69 @@ No more manual tagging, no more confirming for weighted algorithm. Just scan and
 
 ## Known Bugs, improvements and changelog:
 [These are detailed in the release versions](https://github.com/revoconner/Facial-Recognition-Photo-Organiser/releases)
+
+----
+
+# Technical Stack & Developer Guide
+
+## Technical Stack
+This application is built with a decoupled frontend-backend architecture:
+- **GUI (Frontend)**: Local single-page web app built with HTML5, CSS3 (Vanilla dark-theme aesthetics), and JavaScript, rendered inside a desktop window using [PyWebView](https://pywebview.flowrl.com/).
+- **Application Logic (Backend)**: Python (supporting version 3.10 - 3.14). [api.py](file:///D:/asus%20data/MY%20Apps%20%28working%20beta%29/face_recognition%28beta%206.0%20with%20all%20feature%20and%20exe%29/face_recognition/api.py) acts as a bridge, exposing Python functions directly to the JavaScript window context.
+- **Machine Learning Core**: 
+  - **PyTorch** for model inference and fast vector operations.
+  - **InsightFace (buffalo_l)** for face detection (640x640 resolution) and extracting 512-dimensional facial feature vector embeddings.
+- **Database (Dual Tier)**:
+  - **SQLite3** for relational tables (photos tracked, clustering logs, tags, settings, custom preferences) configured with WAL mode.
+  - **LMDB (Lightning Memory-Mapped Database)** for high-speed concurrent storage and loading of face embeddings (saved as float32 binary pickles), separated from SQLite to avoid database bloat.
+- **Background Tasks**: Spawns concurrent execution threads [ScanWorker](file:///D:/asus%20data/MY%20Apps%20%28working%20beta%29/face_recognition%28beta%206.0%20with%20all%20feature%20and%20exe%29/face_recognition/workers.py#L18) (discovers, MD5 hashes, scans folders) and [ClusterWorker](file:///D:/asus%20data/MY%20Apps%20%28working%20beta%29/face_recognition%28beta%206.0%20with%20all%20feature%20and%20exe%29/face_recognition/workers.py#L311) (implements the unsupervised **Chinese Whispers** graph clustering algorithm directly on PyTorch GPU/CPU tensors).
+- **Local Sharing Feature**: Integrates a lightweight **FastAPI + Uvicorn** server and a Windows Wi-Fi Hotspot control system to zip, generate dynamic QR codes, and share photos over local wireless connections.
+
+---
+
+## How to Run from Source
+
+### 1. Prerequisites
+Ensure you have the following installed on the host machine:
+* Python (version 3.10 to 3.14)
+* Git
+
+### 2. Clone the Repository
+Clone the repository to your local machine:
+```bash
+git clone https://github.com/BLITZz-bot/Grafik-software-6.0.git
+cd Grafik-software-6.0
+```
+
+### 3. Install Dependencies
+Run the pip package manager to install the required modules from the manifest:
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Start the Application
+Execute the main entry script:
+```bash
+python face_recognition.py
+```
+> [!NOTE]
+> On the first launch, the InsightFace library will check if the model weights (`buffalo_l`) are present locally under your user profile (`~/.insightface/models/`). If not, it will automatically download them from the internet (approx. 150MB). Make sure you have a stable network connection for the first launch.
+
+---
+
+## Packaging the Application (Optional)
+
+If you want to package the application as a single-file executable (`dist/face_recognition.exe`) on Windows:
+
+1. Install PyInstaller:
+   ```bash
+   pip install pyinstaller
+   ```
+2. Build the project using the pre-configured spec file:
+   ```bash
+   pyinstaller face_recognition.spec
+   ```
+This will compile and bundle the Python interpreter, PyTorch runtime, DLL dependencies, UI files, and background workers into a single executable folder under `/dist/`.
 
 ----
 
