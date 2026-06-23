@@ -1,0 +1,13 @@
+Caltech_WebFaces/
+face_data/
+New folder/
+app/dist/
+app/FacialRecognitionOrganiserSetup.msi
+app/license.rtf
+app/build/
+*.wixpdb
+app/output/
+app/__pycache__/
+/dist/
+/build/
+__pycache__/
