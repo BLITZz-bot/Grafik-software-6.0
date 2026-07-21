@@ -9,8 +9,6 @@ No more manual tagging, no more confirming for weighted algorithm. Just scan and
 
 ## Table of content
 - [Features](#Features)
-- [Screenshots](#Screenshots)
-- [Known bugs](#Known-Bugs)
 - [Technical Stack & Developer Guide](#Technical-Stack--Developer-Guide)
 - [User Guide](#User-Guide)
 - [License and Usage](#License-and-Usage)
@@ -36,10 +34,6 @@ No more manual tagging, no more confirming for weighted algorithm. Just scan and
 - Lets user decide the threshold percentage, for facial matching (45%-50% recommended)
 - Allocates system resources dynamically so as not to bog down your system.
 
-
-## Screenshots
-<img width="auto" height="1530" alt="image" src="https://github.com/user-attachments/assets/a2782e8d-8f3a-49b6-a868-963ebf481f21" /></br></br>
-<img width="auto" height="1350" alt="image" src="https://github.com/user-attachments/assets/77c0f566-0584-4784-af99-8d7a53089d60" /></br></br>
 
 
 
