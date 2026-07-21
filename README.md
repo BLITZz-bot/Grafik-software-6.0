@@ -41,26 +41,7 @@ No more manual tagging, no more confirming for weighted algorithm. Just scan and
 <img width="auto" height="1530" alt="image" src="https://github.com/user-attachments/assets/a2782e8d-8f3a-49b6-a868-963ebf481f21" /></br></br>
 <img width="auto" height="1350" alt="image" src="https://github.com/user-attachments/assets/77c0f566-0584-4784-af99-8d7a53089d60" /></br></br>
 
-<details>
-<summary>**More images below (Click to expand)**</summary>
-<img width="auto" height="690" alt="image" src="https://github.com/user-attachments/assets/b4a487af-8cc9-4527-9de6-c7e8efe5fb96" /></br></br>
-<img width="auto" height="681" alt="image" src="https://github.com/user-attachments/assets/a70e8a71-25e7-4a12-aa44-d65d11a81221" /></br></br>
-<img width="auto" height="1341" alt="image" src="https://github.com/user-attachments/assets/5588619d-9129-454c-bbfc-97ed724da105" /></br></br>
-<img width="auto" height="1518" alt="image" src="https://github.com/user-attachments/assets/4cf0abb6-f87b-4b22-a626-64d846962fb4" /></br></br>
-<img width="auto" height="528" alt="image" src="https://github.com/user-attachments/assets/98a8ca26-5d70-438b-9889-e8117478899f" /></br></br>
-<img width="auto" height="1332" alt="image" src="https://github.com/user-attachments/assets/02d481ab-4160-4f32-a3af-f89b939e777c" /></br></br>
-<img width="auto" height="1509" alt="image" src="https://github.com/user-attachments/assets/eab36cb1-4595-4719-acaf-ebca777b0db5" /></br></br>
-<img width="auto" height="720" alt="image" src="https://github.com/user-attachments/assets/24532caf-b015-4289-8db2-f46141c7a2bd" /></br></br>
-<img width="auto" height="336" alt="image" src="https://github.com/user-attachments/assets/8ddf1930-26fd-4595-800a-656b1a1f36ef" /></br></br>
-<img width="auto" height="696" alt="image" src="https://github.com/user-attachments/assets/1999eea0-1494-4930-878c-909bfa8534b3" /></br></br>
-<img width="auto" height="1269" alt="image" src="https://github.com/user-attachments/assets/a74a3151-2ba0-4214-ac66-d0887db35727" /></br></br>
 
-
-  
-</details>
-
-## Known Bugs, improvements and changelog:
-[These are detailed in the release versions](https://github.com/revoconner/Facial-Recognition-Photo-Organiser/releases)
 
 ----
 
@@ -69,14 +50,14 @@ No more manual tagging, no more confirming for weighted algorithm. Just scan and
 ## Technical Stack
 This application is built with a decoupled frontend-backend architecture:
 - **GUI (Frontend)**: Local single-page web app built with HTML5, CSS3 (Vanilla dark-theme aesthetics), and JavaScript, rendered inside a desktop window using [PyWebView](https://pywebview.flowrl.com/).
-- **Application Logic (Backend)**: Python (supporting version 3.10 - 3.14). [api.py](file:///D:/asus%20data/MY%20Apps%20%28working%20beta%29/face_recognition%28beta%206.0%20with%20all%20feature%20and%20exe%29/face_recognition/api.py) acts as a bridge, exposing Python functions directly to the JavaScript window context.
+- **Application Logic (Backend)**: Python (supporting version 3.10 - 3.14). [api.py] acts as a bridge, exposing Python functions directly to the JavaScript window context.
 - **Machine Learning Core**: 
   - **PyTorch** for model inference and fast vector operations.
   - **InsightFace (buffalo_l)** for face detection (640x640 resolution) and extracting 512-dimensional facial feature vector embeddings.
 - **Database (Dual Tier)**:
   - **SQLite3** for relational tables (photos tracked, clustering logs, tags, settings, custom preferences) configured with WAL mode.
   - **LMDB (Lightning Memory-Mapped Database)** for high-speed concurrent storage and loading of face embeddings (saved as float32 binary pickles), separated from SQLite to avoid database bloat.
-- **Background Tasks**: Spawns concurrent execution threads [ScanWorker](file:///D:/asus%20data/MY%20Apps%20%28working%20beta%29/face_recognition%28beta%206.0%20with%20all%20feature%20and%20exe%29/face_recognition/workers.py#L18) (discovers, MD5 hashes, scans folders) and [ClusterWorker](file:///D:/asus%20data/MY%20Apps%20%28working%20beta%29/face_recognition%28beta%206.0%20with%20all%20feature%20and%20exe%29/face_recognition/workers.py#L311) (implements the unsupervised **Chinese Whispers** graph clustering algorithm directly on PyTorch GPU/CPU tensors).
+- **Background Tasks**: Spawns concurrent execution threads [ScanWorker] (discovers, MD5 hashes, scans folders) and [ClusterWorker](implements the unsupervised **Chinese Whispers** graph clustering algorithm directly on PyTorch GPU/CPU tensors).
 - **Local Sharing Feature**: Integrates a lightweight **FastAPI + Uvicorn** server and a Windows Wi-Fi Hotspot control system to zip, generate dynamic QR codes, and share photos over local wireless connections.
 
 ---
@@ -130,39 +111,7 @@ This will compile and bundle the Python interpreter, PyTorch runtime, DLL depend
 
 # User Guide
 
-## Table of content
 
-- [What Is This App?](#what-is-this-app)
-- [How It Works](#how-it-works)
-- [Getting Started](#getting-started)
-  - [First Launch](#first-launch)
-  - [Adding Photo Folders](#adding-photo-folders)
-- [Understanding the Interface](#understanding-the-interface)
-  - [Main Window Layout](#main-window-layout)
-  - [Top Controls](#top-controls)
-- [Working with People](#working-with-people)
-  - [Viewing Someone's Photos](#viewing-someones-photos)
-  - [Renaming a Person](#renaming-a-person)
-  - [Setting a Primary Photo](#setting-a-primary-photo)
-  - [Hiding a Person](#hiding-a-person)
-  - [Hiding Individual Photos](#hiding-individual-photos)
-  - [Remove/Transfer Tag](#removetransfer-tag)
-- [Settings Explained](#settings-explained)
-  - [General Settings](#general-settings)
-  - [Folders to Scan](#folders-to-scan)
-  - [View Log](#view-log)
-- [Tips and Best Practices](#tips-and-best-practices)
-  - [Getting the Best Results](#getting-the-best-results)
-  - [Working with Large Photo Collections](#working-with-large-photo-collections)
-  - [Adding New Photos](#adding-new-photos)
-- [Keyboard Shortcuts](#keyboard-shortcuts)
-- [Common Questions](#common-questions)
-- [Troubleshooting](#troubleshooting)
-- [Advanced Features](#advanced-features)
-  - [Development Options](#development-options)
-- [License and Usage](#license-and-usage)
-- [Version Information](#version-information)
-- [Getting Help](#getting-help)
 
 ## What Is This App?
 
@@ -537,11 +486,7 @@ We do not collect any of your data, this app does not send any data online and w
 The app uses facial recognition technology. You are responsible for complying with applicable privacy laws and obtaining consent from individuals whose images are processed.
 
 
-## Performance Stats
-1. [10/7/2025, 5:46:28 AM] - [10/7/2025, 10:50:24 AM] - Scan complete: 104577 faces in 90491 photos
-2. Took almost 5 hours to scan 90,000 photos for 100,000 faces from a Seagate Exos HDD, running on AMD Threadripper 7960x
-3. [10/7/2025, 10:46:38 AM] - [10/7/2025, 10:50:24 AM] - Custering to person identification
-4. Took 4 minutes on Nvidia RTX 4090 for face clustering and identification
+
 
 ## Getting Help
 
